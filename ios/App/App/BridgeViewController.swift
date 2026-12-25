@@ -56,6 +56,9 @@ class ChessNowWidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
         if old == nil || new.review != old?.review || new.newer != old?.newer {
             WidgetCenter.shared.reloadTimelines(ofKind: WidgetKind.review)
         }
+        if old == nil || new.total != old?.total || new.newer != old?.newer || new.latest != old?.latest {
+            WidgetCenter.shared.reloadTimelines(ofKind: WidgetKind.shortcuts)
+        }
         call.resolve()
     }
 }

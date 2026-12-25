@@ -30,14 +30,15 @@ struct WidgetData: Codable, Equatable {
         var marks: [Mark]
     }
 
-    struct NewerGame: Codable, Equatable {
+    struct Opponent: Codable, Equatable {
         var opponent: String
     }
 
     var games: [Game]
     var total: Int
     var review: Review?
-    var newer: NewerGame?
+    var newer: Opponent?  // the newest Chess.com game, while it still needs a review
+    var latest: Opponent? // the newest Chess.com game, reviewed or not
 }
 
 enum WidgetStore {
