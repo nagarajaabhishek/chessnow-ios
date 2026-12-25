@@ -17,3 +17,10 @@ test("the iOS project uses the Capacitor version npm installs", () => {
   const resolved = JSON.parse(read("ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"));
   assert.equal(resolved.pins.find(p => p.identity === "capacitor-swift-pm")?.state.version, version, hint);
 });
+
+// The screens are not designed for iPad yet, so the first App Store release is iPhone only
+test("the app and its widgets are for iPhone only", () => {
+  const families = [...read("ios/App/App.xcodeproj/project.pbxproj").matchAll(/TARGETED_DEVICE_FAMILY = ([^;]+);/g)].map(m => m[1]);
+  assert.ok(families.length);
+  assert.deepEqual([...new Set(families)], ["1"]);
+});
