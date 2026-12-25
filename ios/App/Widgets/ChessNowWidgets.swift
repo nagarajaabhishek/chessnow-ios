@@ -214,7 +214,7 @@ private struct ShortcutsView: View {
                 RecordTile()
                 VStack(spacing: 10) {
                     ShortcutRow(title: "My games", detail: saved, icon: "folder.fill", link: .games)
-                    ShortcutRow(title: "Analyze latest", detail: data?.newer.map { "vs \($0.opponent)" } ?? "Chess.com",
+                    ShortcutRow(title: "Analyze latest", detail: (data?.latest ?? data?.newer).map { "vs \($0.opponent)" } ?? "Chess.com",
                                 icon: "magnifyingglass", link: .latest, spoken: "Analyze latest Chess.com game")
                 }
                 .frame(width: space.size.width * 0.54) // the longer words are here
@@ -489,10 +489,11 @@ private struct ReviewView: View {
                 players(review).font(.subheadline)
                 Spacer(minLength: 0)
                 if !review.marks.isEmpty {
-                    HStack(spacing: 7) {
-                        ForEach(review.marks.prefix(5), id: \.label) { mark in
-                            Text("\(emojiWorks ? mark.emoji : mark.symbol) \(mark.count)").fixedSize()
-                        }
+                    ViewThatFits(in: .horizontal) { // too many marks: leave out the least telling ones
+                        marks(review.marks)
+                        marks(review.marks, without: ["Inaccuracy"])
+                        marks(review.marks, without: ["Inaccuracy", "Great"])
+                        marks(review.marks, without: ["Inaccuracy", "Great", "Miss"])
                     }
                     .font(.caption).foregroundStyle(Color.cream)
                 }
@@ -500,6 +501,14 @@ private struct ReviewView: View {
                     Text("\(newMark) Not reviewed yet: vs \(newer.opponent)")
                         .font(.caption2).foregroundStyle(Color.faded).lineLimit(1).minimumScaleFactor(0.8)
                 }
+            }
+        }
+    }
+
+    private func marks(_ all: [WidgetData.Mark], without hidden: [String] = []) -> some View {
+        HStack(spacing: 7) {
+            ForEach(all.filter { !hidden.contains($0.label) }, id: \.label) { mark in
+                Text("\(emojiWorks ? mark.emoji : mark.symbol) \(mark.count)").fixedSize()
             }
         }
     }
