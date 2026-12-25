@@ -2,6 +2,8 @@
 
 The iPhone app and Home Screen widgets for ChessNow: free chess analysis that stays on your device.
 
+The app is for iPhone only. An iPad can run it in a phone-sized window.
+
 The product name is always **ChessNow**. The bundle ID `com.abhisheknagaraja.chesslens` is permanent and must never change.
 
 ## Build
