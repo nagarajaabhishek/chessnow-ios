@@ -1,7 +1,7 @@
 {
   "name": "chessnow-ios",
   "version": "1.0.0",
-  "description": "ChessNow for iPhone",
+  "description": "ChessNow for iPhone and iPad",
   "scripts": {
     "sync": "cap sync ios",
     "test": "node --test tests/*.test.js"
